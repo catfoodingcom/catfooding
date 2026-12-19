@@ -92,6 +92,10 @@ Nothing here asks to be taken on trust.
 - **Game loop** (`src/lib/simulation/simulationEngine.ts`): marks positions to market, checks exits, updates vitals, levels up, and routes decisions through three autonomy modes (Paper Observer, Ask Me, Autonomous Paper).
 - **Persistence**: the simulation runs in the browser (Zustand, persisted to localStorage). `/api/cats` syncs to Prisma + SQLite as a best-effort durability layer; on serverless hosting that database does not persist, and the app does not depend on it.
 
+## Oracle provider
+
+**Atlas.** Since 25 Nov 2026 Catfooding has used [Atlas](https://docs.atlasoracle.io) as its oracle for tokenized stocks (bStocks) on BNB Chain: the on-chain MultiFeed `0xeace519ebb14fb8404fa6ddd23c3b34abade44aa` and Atlas's signed price API, whose prices the CatVerdicts contract (BNB Chain testnet `0x0768597770EDF130B59a9661495d1cbAF8904bB4`) verifies on-chain. The BNB Chain checks run in the hosted app at https://app.catfooding.com/bnb and are not part of this repository. The Solana and X Layer readings above come from CoAgentic Markets, not from Atlas. Prices are readings, not advice.
+
 ## Tech stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · shadcn/ui on **Base UI** (`render` prop, not `asChild`) · React Three Fiber · Framer Motion · Zustand · Prisma 7 with SQLite · Recharts · Zod.
